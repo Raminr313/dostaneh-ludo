@@ -3,149 +3,206 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منچ دوستانه</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-background:linear-gradient(145deg,#10172e,#233b62);
-color:white;
-font-family:Tahoma,Arial;
-text-align:center;
+ margin:0;color:white;text-align:center;
+ font-family:Tahoma,Arial;
+ background:
+ radial-gradient(ellipse at top,#234b80,#071329 75%);
+ min-height:100vh;padding:12px;
 }
-header{padding:22px 10px}
-h1{font-size:25px;margin:5px}
-.subtitle{color:#b9c9ed}
+header{margin:12px auto 20px}
+h1{
+ color:#ffda76;font-size:27px;
+ text-shadow:0 3px 8px #000;
+ margin:8px;
+}
+.sub{color:#d5d9ec;font-size:13px}
+.players{
+ display:flex;justify-content:space-between;
+ gap:8px;max-width:480px;margin:auto;
+}
+.player{
+ flex:1;border:2px solid #d5a74d;
+ border-radius:14px;padding:10px 4px;
+ background:linear-gradient(145deg,#17263e,#080e1d);
+ box-shadow:0 5px 12px #0008;
+ font-weight:bold;
+}
+.player.green{border-color:#20d875}
+.player.red{border-color:#ff5555}
 .board{
-width:min(94vw,480px);
-aspect-ratio:1;
-margin:20px auto;
-background:#f5f2e7;
-border:8px solid #c39a4e;
-border-radius:24px;
-display:grid;
-grid-template-columns:repeat(15,1fr);
-grid-template-rows:repeat(15,1fr);
-padding:5px;
-gap:2px;
-box-shadow:0 12px 35px #0008;
-}
-.home{
-grid-column:span 6;
-grid-row:span 6;
-border:4px solid white;
-border-radius:15px;
-display:grid;
-place-items:center;
+ width:min(96vw,480px);
+ aspect-ratio:1;margin:18px auto;
+ padding:9px;border-radius:22px;
+ background:linear-gradient(135deg,#f8d78a,#7a451b,#e4ad52);
+ box-shadow:0 12px 25px #000b, inset 0 2px 5px white;
 }
 .inner{
-width:75%;height:75%;
-background:#fff9;
-border-radius:18px;
-display:grid;
-grid-template-columns:1fr 1fr;
-place-items:center;
-gap:10px;padding:12px;
+ width:100%;height:100%;
+ position:relative;border-radius:13px;
+ overflow:hidden;
+ background:#eee9d9;
+ display:grid;
+ grid-template-columns:repeat(15,1fr);
+ grid-template-rows:repeat(15,1fr);
 }
-.green{background:#159f60}
-.red{background:#e53e3e}
-.yellow{background:#f1bd23}
-.blue{background:#2676d9}
-.piece{
-width:32px;height:32px;
-border-radius:50%;
-border:4px solid white;
-box-shadow:0 3px 7px #0005;
-cursor:pointer;
+.home{
+ position:absolute;width:40%;height:40%;
+ border:5px solid #fff;
+ border-radius:17px;
+ display:flex;align-items:center;
+ justify-content:center;
+ box-shadow:inset 0 5px 12px #0004,0 3px 7px #0005;
 }
-.track{
-grid-column:span 3;
-grid-row:span 6;
-background:#e5e2d7;
-display:grid;
-grid-template-columns:repeat(3,1fr);
-grid-template-rows:repeat(6,1fr);
-gap:2px;
+.home.green{top:0;left:0;background:linear-gradient(145deg,#26e58a,#08733e)}
+.home.red{top:0;right:0;background:linear-gradient(145deg,#ff7777,#b90019)}
+.home.yellow{bottom:0;left:0;background:linear-gradient(145deg,#ffe66b,#d18b00)}
+.home.blue{bottom:0;right:0;background:linear-gradient(145deg,#6cbaff,#0752c9)}
+.hinside{
+ width:76%;height:76%;border-radius:18px;
+ background:#ffffffb8;
+ display:grid;grid-template-columns:1fr 1fr;
+ place-items:center;padding:12px;gap:8px;
+ box-shadow:inset 0 2px 8px #5555;
 }
-.cell{background:#fffdf5;border:1px solid #d5d1c5}
+.pawn{
+ width:27px;height:27px;border-radius:50%;
+ border:4px solid #fff;
+ box-shadow:0 5px 7px #0008,inset 0 3px 5px #fff9;
+}
+.green .pawn{background:radial-gradient(circle at 30% 25%,#aaffc8,#00a94d 65%,#005b29)}
+.red .pawn{background:radial-gradient(circle at 30% 25%,#ffb2b2,#ec1717 65%,#850000)}
+.yellow .pawn{background:radial-gradient(circle at 30% 25%,#fff5a4,#f1a900 65%,#9c5c00)}
+.blue .pawn{background:radial-gradient(circle at 30% 25%,#b5e3ff,#0875ff 65%,#003d99)}
+.path{
+ position:absolute;left:40%;top:0;width:20%;height:100%;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ grid-template-rows:repeat(15,1fr);
+}
+.path div{
+ border:1px solid #c9c4b5;
+ background:linear-gradient(145deg,#fffef7,#dcd8ca);
+}
+.path.horizontal{
+ left:0;top:40%;width:100%;height:20%;
+ grid-template-columns:repeat(15,1fr);
+ grid-template-rows:repeat(3,1fr);
+}
+.path .g{background:linear-gradient(135deg,#36d984,#087c42)}
+.path .r{background:linear-gradient(135deg,#ff7373,#c60022)}
+.path .y{background:linear-gradient(135deg,#ffe66d,#d99a00)}
+.path .b{background:linear-gradient(135deg,#5cb2ff,#0757ce)}
 .center{
-grid-column:span 3;
-grid-row:span 3;
-background:conic-gradient(red 0 25%,blue 0 50%,yellow 0 75%,green 0);
-display:grid;place-items:center;
-font-size:35px;
+ position:absolute;left:40%;top:40%;
+ width:20%;height:20%;
+ display:grid;place-items:center;
+ background:conic-gradient(#e82e3e 0 25%,#1674ec 0 50%,#f2bd20 0 75%,#18ad62 0);
+ border:2px solid white;
+ font-size:clamp(23px,7vw,42px);
+ text-shadow:0 3px 5px #000;
 }
-.dice{font-size:65px;margin:20px}
+.controls{
+ max-width:480px;margin:12px auto;
+ display:flex;align-items:center;
+ justify-content:space-around;gap:12px;
+}
+.dice{
+ font-size:65px;
+ filter:drop-shadow(0 6px 6px #0009);
+}
 button{
-border:0;border-radius:18px;
-padding:18px 38px;
-background:linear-gradient(135deg,#ffd45e,#e99c18);
-font-size:22px;font-weight:bold;
-color:#33220a;
-cursor:pointer;
+ border:2px solid #ffe6a1;
+ border-radius:15px;
+ padding:17px 24px;
+ font-size:19px;font-weight:bold;
+ color:#402500;
+ background:linear-gradient(145deg,#ffdf79,#b87514);
+ box-shadow:0 6px 12px #0008,inset 0 2px 3px white;
 }
-.info{font-size:17px;margin:15px}
+button:active{transform:scale(.96)}
+#status{margin:15px;color:#ffdc86;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
-<h1>🎲 منچ دوستانه</h1>
-<div class="subtitle">بازی آنلاین دوستان با چهار رنگ</div>
+<h1>👑 منچ دوستانه 🎲</h1>
+<div class="sub">بازی دوستانه با طراحی اختصاصی</div>
 </header>
 
-<div class="board">
-<div class="home green">
-<div class="inner">
-<div class="piece green"></div>
-<div class="piece green"></div>
-<div class="piece green"></div>
-<div class="piece green"></div>
-</div></div>
-<div class="home red">
-<div class="inner">
-<div class="piece red"></div>
-<div class="piece red"></div>
-<div class="piece red"></div>
-<div class="piece red"></div>
-</div></div>
-<div class="track" id="track1"></div>
-<div class="home yellow">
-<div class="inner">
-<div class="piece yellow"></div>
-<div class="piece yellow"></div>
-<div class="piece yellow"></div>
-<div class="piece yellow"></div>
-</div></div>
-<div class="center">🏆</div>
-<div class="home blue">
-<div class="inner">
-<div class="piece blue"></div>
-<div class="piece blue"></div>
-<div class="piece blue"></div>
-<div class="piece blue"></div>
-</div></div>
+<div class="players">
+<div class="player green">🟢 بازیکن سبز</div>
+<div class="player red">🔴 بازیکن قرمز</div>
 </div>
 
-<div class="info" id="status">نوبت بازیکن سبز</div>
-<div class="dice" id="dice">🎲</div>
+<div class="board">
+<div class="inner">
+<div class="home green"><div class="hinside">
+<i class="pawn"></i><i class="pawn"></i>
+<i class="pawn"></i><i class="pawn"></i>
+</div></div>
+<div class="home red"><div class="hinside">
+<i class="pawn"></i><i class="pawn"></i>
+<i class="pawn"></i><i class="pawn"></i>
+</div></div>
+<div class="home yellow"><div class="hinside">
+<i class="pawn"></i><i class="pawn"></i>
+<i class="pawn"></i><i class="pawn"></i>
+</div></div>
+<div class="home blue"><div class="hinside">
+<i class="pawn"></i><i class="pawn"></i>
+<i class="pawn"></i><i class="pawn"></i>
+</div></div>
+<div class="path" id="vertical"></div>
+<div class="path horizontal" id="horizontal"></div>
+<div class="center">🏆</div>
+</div>
+</div>
+
+<div id="status">نوبت بازیکن سبز است</div>
+<div class="controls">
+<div class="dice" id="dice">⚀</div>
 <button onclick="roll()">🎲 پرتاب تاس</button>
-<div class="info" id="result">عدد تاس: آماده بازی</div>
+</div>
+<div id="number">آماده شروع بازی</div>
 
 <script>
-const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+const v=document.getElementById('vertical');
+const h=document.getElementById('horizontal');
+for(let i=0;i<45;i++){
+ let a=document.createElement('div');
+ if(i===7)a.className='g';
+ if(i===22)a.className='r';
+ if(i===37)a.className='b';
+ v.appendChild(a);
+}
+for(let i=0;i<45;i++){
+ let a=document.createElement('div');
+ if(i===7)a.className='y';
+ if(i===22)a.className='b';
+ if(i===37)a.className='g';
+ h.appendChild(a);
+}
 let turn=0;
-let players=['سبز','قرمز','زرد','آبی'];
-
+const names=['سبز','قرمز'];
+const dice=['⚀','⚁','⚂','⚃','⚄','⚅'];
 function roll(){
- let n=Math.floor(Math.random()*6)+1;
- document.getElementById('dice').textContent=faces[n-1];
- document.getElementById('result').textContent='عدد تاس: '+n;
+ const n=Math.floor(Math.random()*6)+1;
+ const d=document.getElementById('dice');
+ d.animate(
+ [{transform:'rotate(0deg) scale(1)'},
+ {transform:'rotate(360deg) scale(1.2)'},
+ {transform:'rotate(720deg) scale(1)'}],
+ {duration:650}
+ );
+ d.textContent=dice[n-1];
+ document.getElementById('number').textContent='عدد تاس: '+n;
  document.getElementById('status').textContent=
- 'نوبت بازیکن '+players[turn];
- if(n!==6) turn=(turn+1)%4;
- else document.getElementById('status').textContent=
- 'بازیکن '+players[turn]+' دوباره تاس می‌ریزد';
+ 'نوبت بازیکن '+names[turn];
+ if(n!==6)turn=(turn+1)%2;
 }
 </script>
 </body>
