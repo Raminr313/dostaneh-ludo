@@ -3,97 +3,149 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منچ دوستانه</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:linear-gradient(145deg,#10152b,#263d65);
- color:white;font-family:Tahoma,Arial;text-align:center;
+margin:0;
+background:linear-gradient(145deg,#10172e,#233b62);
+color:white;
+font-family:Tahoma,Arial;
+text-align:center;
 }
-header{padding:18px;font-size:23px;font-weight:bold}
-.subtitle{color:#b9c9ed;font-size:12px}
+header{padding:22px 10px}
+h1{font-size:25px;margin:5px}
+.subtitle{color:#b9c9ed}
 .board{
- width:min(94vw,480px);aspect-ratio:1;
- margin:18px auto;background:#eee;border:7px solid #b78a43;
- border-radius:18px;display:grid;grid-template-columns:repeat(15,1fr);
- grid-template-rows:repeat(15,1fr);overflow:hidden;
- box-shadow:0 12px 35px #0008;
+width:min(94vw,480px);
+aspect-ratio:1;
+margin:20px auto;
+background:#f5f2e7;
+border:8px solid #c39a4e;
+border-radius:24px;
+display:grid;
+grid-template-columns:repeat(15,1fr);
+grid-template-rows:repeat(15,1fr);
+padding:5px;
+gap:2px;
+box-shadow:0 12px 35px #0008;
 }
-.cell{background:#f7f4e9;border:1px solid #d5d0c4;
- display:flex;align-items:center;justify-content:center}
-.home{grid-column:span 6;grid-row:span 6;display:grid;
- place-items:center;border:5px solid white;margin:3px;border-radius:12px}
-.red{background:#e53935}.green{background:#22a45b}
-.blue{background:#2878e8}.yellow{background:#f5c52b}
-.home-inner{background:#ffffffdc;border-radius:15px;width:75%;height:75%;
- display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:8px}
-.pawn{width:24px;height:24px;border-radius:50%;
- border:3px solid white;box-shadow:0 3px 5px #0007}
-.r{background:#e53935}.g{background:#22a45b}
-.b{background:#2878e8}.y{background:#e9ad00}
+.home{
+grid-column:span 6;
+grid-row:span 6;
+border:4px solid white;
+border-radius:15px;
+display:grid;
+place-items:center;
+}
+.inner{
+width:75%;height:75%;
+background:#fff9;
+border-radius:18px;
+display:grid;
+grid-template-columns:1fr 1fr;
+place-items:center;
+gap:10px;padding:12px;
+}
+.green{background:#159f60}
+.red{background:#e53e3e}
+.yellow{background:#f1bd23}
+.blue{background:#2676d9}
+.piece{
+width:32px;height:32px;
+border-radius:50%;
+border:4px solid white;
+box-shadow:0 3px 7px #0005;
+cursor:pointer;
+}
+.track{
+grid-column:span 3;
+grid-row:span 6;
+background:#e5e2d7;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+grid-template-rows:repeat(6,1fr);
+gap:2px;
+}
+.cell{background:#fffdf5;border:1px solid #d5d1c5}
 .center{
- grid-column:7/span 3;grid-row:7/span 3;
- background:conic-gradient(#e53935 0 25%,#22a45b 0 50%,#f5c52b 0 75%,#2878e8 0);
- display:grid;place-items:center;font-size:28px
+grid-column:span 3;
+grid-row:span 3;
+background:conic-gradient(red 0 25%,blue 0 50%,yellow 0 75%,green 0);
+display:grid;place-items:center;
+font-size:35px;
 }
-.controls{margin:20px auto;padding:15px}
-.dice{font-size:65px;margin:12px}
-button{background:linear-gradient(135deg,#ffd65a,#e89b25);
- color:#392000;border:0;border-radius:14px;padding:15px 40px;
- font-size:19px;font-weight:bold;box-shadow:0 5px 15px #0005}
-#status{margin:15px;color:#dce7ff}
-footer{color:#91a7cf;font-size:11px;padding:15px}
+.dice{font-size:65px;margin:20px}
+button{
+border:0;border-radius:18px;
+padding:18px 38px;
+background:linear-gradient(135deg,#ffd45e,#e99c18);
+font-size:22px;font-weight:bold;
+color:#33220a;
+cursor:pointer;
+}
+.info{font-size:17px;margin:15px}
 </style>
 </head>
 <body>
-<header>🎲 منچ دوستانه</header>
-<div class="subtitle">بازی آنلاین دوستان با هم</div>
-<div class="board" id="board"></div>
-<div class="controls">
- <div>تاس بازی</div>
- <div class="dice" id="dice">⚄</div>
- <button onclick="roll()">🎲 پرتاب تاس</button>
- <div id="status">برای شروع تاس را پرتاب کن!</div>
+<header>
+<h1>🎲 منچ دوستانه</h1>
+<div class="subtitle">بازی آنلاین دوستان با چهار رنگ</div>
+</header>
+
+<div class="board">
+<div class="home green">
+<div class="inner">
+<div class="piece green"></div>
+<div class="piece green"></div>
+<div class="piece green"></div>
+<div class="piece green"></div>
+</div></div>
+<div class="home red">
+<div class="inner">
+<div class="piece red"></div>
+<div class="piece red"></div>
+<div class="piece red"></div>
+<div class="piece red"></div>
+</div></div>
+<div class="track" id="track1"></div>
+<div class="home yellow">
+<div class="inner">
+<div class="piece yellow"></div>
+<div class="piece yellow"></div>
+<div class="piece yellow"></div>
+<div class="piece yellow"></div>
+</div></div>
+<div class="center">🏆</div>
+<div class="home blue">
+<div class="inner">
+<div class="piece blue"></div>
+<div class="piece blue"></div>
+<div class="piece blue"></div>
+<div class="piece blue"></div>
+</div></div>
 </div>
-<footer>منچ دوستانه | نسخه آزمایشی</footer>
+
+<div class="info" id="status">نوبت بازیکن سبز</div>
+<div class="dice" id="dice">🎲</div>
+<button onclick="roll()">🎲 پرتاب تاس</button>
+<div class="info" id="result">عدد تاس: آماده بازی</div>
+
 <script>
-const board=document.getElementById("board");
-const homes=[
- ["red","r"],["green","g"],["blue","b"],["yellow","y"]
-];
-homes.forEach(([color,pawn])=>{
- const h=document.createElement("div");
- h.className="home "+color;
- const inner=document.createElement("div");
- inner.className="home-inner";
- for(let i=0;i<4;i++){
-  const p=document.createElement("div");
-  p.className="pawn "+pawn;
-  inner.appendChild(p);
- }
- h.appendChild(inner);
- board.appendChild(h);
-});
-for(let i=0;i<81;i++){
- const c=document.createElement("div");
- c.className="cell";
- board.appendChild(c);
-}
-const center=document.createElement("div");
-center.className="center";
-center.textContent="🏆";
-board.appendChild(center);
+const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+let turn=0;
+let players=['سبز','قرمز','زرد','آبی'];
+
 function roll(){
- const n=Math.floor(Math.random()*6)+1;
- const faces=["","⚀","⚁","⚂","⚃","⚄","⚅"];
- document.getElementById("dice").textContent=faces[n];
- document.getElementById("status").textContent="عدد تاس: "+n+" | نوبت حرکت مهره‌ها";
-}
-if(window.Telegram?.WebApp){
- Telegram.WebApp.ready();
- Telegram.WebApp.expand();
+ let n=Math.floor(Math.random()*6)+1;
+ document.getElementById('dice').textContent=faces[n-1];
+ document.getElementById('result').textContent='عدد تاس: '+n;
+ document.getElementById('status').textContent=
+ 'نوبت بازیکن '+players[turn];
+ if(n!==6) turn=(turn+1)%4;
+ else document.getElementById('status').textContent=
+ 'بازیکن '+players[turn]+' دوباره تاس می‌ریزد';
 }
 </script>
 </body>
